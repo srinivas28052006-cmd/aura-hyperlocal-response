@@ -1,0 +1,174 @@
+/* ==========================================================================
+   AURA: HYPERLOCAL EMERGENCY RESPONSE PLATFORM - STYLESHEET
+   THEME: LIGHT CREAM BACKGROUND WITH DEEP BURGUNDY GLASS PANELS
+   ========================================================================== */
+
+/* Light Cream Global Page Background */
+body {
+  background-color: #f7f2ea;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(122, 24, 43, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(253, 251, 247, 0.95) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #f7f2ea 0%, #ede6d9 100%);
+  background-attachment: fixed;
+  color: #26040a;
+}
+
+/* Glassmorphism Deep Burgundy Panels over Light Cream */
+.glass-panel {
+  background: rgba(45, 8, 16, 0.93);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(122, 24, 43, 0.25);
+  box-shadow: 0 10px 40px -10px rgba(74, 11, 23, 0.35);
+  color: #fdfbf7;
+}
+
+.glass-panel-crimson {
+  background: rgba(75, 12, 24, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(229, 60, 85, 0.6);
+  box-shadow: 0 8px 32px rgba(229, 60, 85, 0.25);
+  color: #fdfbf7;
+}
+
+.glass-panel-amber {
+  background: rgba(65, 30, 10, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 185, 60, 0.6);
+  box-shadow: 0 8px 32px rgba(244, 185, 60, 0.25);
+  color: #fdfbf7;
+}
+
+.glass-panel-cyan, .glass-panel-cream {
+  background: rgba(55, 10, 20, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 235, 217, 0.4);
+  box-shadow: 0 8px 32px rgba(74, 11, 23, 0.3);
+  color: #fdfbf7;
+}
+
+.glass-panel-emerald {
+  background: rgba(18, 48, 28, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(46, 204, 113, 0.6);
+  box-shadow: 0 8px 32px rgba(46, 204, 113, 0.25);
+  color: #fdfbf7;
+}
+
+/* Light Cream Theme Grid Scanlines */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(247, 242, 234, 0) 50%, rgba(122, 24, 43, 0.04) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(244, 235, 217, 0.02), rgba(120, 20, 40, 0.02));
+  z-index: 10;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Animated Neon Glow Pulses */
+.pulse-glow-cyan, .pulse-glow-cream {
+  animation: pulseGlowCream 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlowCream {
+  0%, 100% { box-shadow: 0 0 10px rgba(244, 235, 217, 0.3); border-color: rgba(244, 235, 217, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(244, 235, 217, 0.75); border-color: rgba(244, 235, 217, 0.95); }
+}
+
+.pulse-glow-crimson {
+  animation: pulseGlowCrimson 1.1s infinite ease-in-out;
+}
+
+@keyframes pulseGlowCrimson {
+  0%, 100% { box-shadow: 0 0 12px rgba(225, 40, 75, 0.35); border-color: rgba(225, 40, 75, 0.45); }
+  50% { box-shadow: 0 0 38px rgba(225, 40, 75, 0.95); border-color: rgba(225, 40, 75, 1); }
+}
+
+/* Radar Sweep Animation */
+.radar-sweep {
+  animation: radarRotate 4s linear infinite;
+}
+
+@keyframes radarRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(247, 242, 234, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 24, 43, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 24, 43, 0.7);
+}
+
+/* 3D Card Tilt Smoothness */
+.tilt-card {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  box-shadow: 0 15px 35px rgba(74, 11, 23, 0.35);
+}
+
+/* Terminal Cursor Blinking */
+.terminal-cursor {
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 3D Map HTML Label Pins Overlay */
+.map-3d-label {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-3d-label:hover {
+  transform: translate(-50%, -115%) scale(1.1);
+  z-index: 40 !important;
+}
+
+/* Role Visibility Classes */
+body.role-admin .view-role-admin { display: block !important; }
+body.role-admin .view-role-user { display: block !important; }
+body.role-admin .view-role-ambulance { display: block !important; }
+
+body.role-user .view-role-admin { display: none !important; }
+body.role-user .view-role-user { display: block !important; }
+body.role-user .view-role-ambulance { display: none !important; }
+
+body.role-ambulance .view-role-admin { display: none !important; }
+body.role-ambulance .view-role-user { display: none !important; }
+body.role-ambulance .view-role-ambulance { display: block !important; }
